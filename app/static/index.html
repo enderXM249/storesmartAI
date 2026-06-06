@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Apex Retail — real-time in-store intelligence powered by computer vision"/>
+  <title>Apex Retail · Store Intelligence</title>
+  <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+
+<!-- ── Header ──────────────────────────────────────────────── -->
+<header>
+  <div class="brand">
+    <span class="dot"></span>
+    <h1>Apex Retail · Store Intelligence</h1>
+  </div>
+  <div class="controls">
+    <select id="storeSelect" aria-label="Store selector"></select>
+    <div class="toggle" role="tablist" aria-label="View mode">
+      <button id="tabSingle" class="tab active" role="tab">Single</button>
+      <button id="tabGrid"   class="tab"        role="tab">Grid</button>
+    </div>
+    <span id="feedStatus" class="badge">—</span>
+    <span id="updated" class="muted">never</span>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── Single camera ──────────────────────────────────────── -->
+  <section id="singleView" class="card live">
+    <div class="livehead">
+      <h2>Live CCTV Detection</h2>
+      <select id="camSelect" aria-label="Camera selector"></select>
+      <button id="startBtn" class="primary">▶ Start feed</button>
+      <span class="legend">
+        <i class="sw cust"></i>customer
+        <i class="sw staff"></i>staff
+        <i class="sw zone"></i>zone
+        <i class="sw trip"></i>entry line
+      </span>
+    </div>
+    <div class="stage" id="stage">
+      <img id="liveImg" alt="Live camera feed"/>
+      <div class="vid-overlay">
+        <button class="vid-btn" id="fsBtn" title="Fullscreen">⛶ Fullscreen</button>
+        <button class="vid-btn" id="stopBtn" title="Stop feed" style="display:none">■ Stop</button>
+      </div>
+      <div class="live-stats" id="liveStats" style="display:none">
+        <span class="live-stat"><span class="dot2" style="background:#50c850"></span><span id="statCust">customers: 0</span></span>
+        <span class="live-stat"><span class="dot2" style="background:#e03c3c"></span><span id="statStaff">staff: 0</span></span>
+        <span class="live-stat"><span class="dot2" style="background:#00d2a8"></span><span id="statTime">—</span></span>
+      </div>
+      <div id="livePlaceholder" class="placeholder">
+        Select a camera and press <b>▶ Start feed</b> to run live YOLO detection on the CCTV clip.
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Grid (all cameras) ─────────────────────────────────── -->
+  <section id="gridView" class="card live" style="display:none">
+    <div class="livehead">
+      <h2>Live CCTV — All Cameras</h2>
+      <button id="startGridBtn" class="primary">▶ Start all cameras</button>
+      <button id="stopGridBtn"  class="ghost">■ Stop all</button>
+      <span class="muted">each camera streams concurrently · CPU: a few fps per tile</span>
+    </div>
+    <div id="grid" class="camgrid"></div>
+  </section>
+
+  <!-- ── KPI row ─────────────────────────────────────────────── -->
+  <div class="kpi-row">
+    <div class="card kpi" data-tip="Visitors who purchased ÷ total unique visitors today">
+      <div class="label">Conversion Rate</div>
+      <div class="donutwrap">
+        <svg id="convDonut" viewBox="0 0 120 120" role="img" aria-label="Conversion rate donut"></svg>
+        <div class="donut-tip" id="donutTip"></div>
+      </div>
+      <div class="sub" id="kConvSub">—</div>
+    </div>
+    <div class="card kpi" data-tip="Distinct non-staff visitors — re-entries not double counted">
+      <div class="label">Unique Visitors</div>
+      <div class="value" id="kVisitors">—</div>
+      <div class="sub">staff excluded</div>
+    </div>
+    <div class="card kpi" data-tip="Live queue depth at billing counter">
+      <div class="label">Queue Depth</div>
+      <div class="value" id="kQueue">—</div>
+      <div class="sub" id="kQueueSub">live</div>
+    </div>
+    <div class="card kpi" data-tip="Visitors who joined queue then left without purchasing">
+      <div class="label">Abandonment</div>
+      <div class="value" id="kAbandon">—</div>
+      <div class="sub">of queue joins</div>
+    </div>
+  </div>
+
+  <!-- ── Activity sparkline ─────────────────────────────────── -->
+  <div class="card">
+    <h2>Visitor Activity Timeline</h2>
+    <div class="timeline-wrap">
+      <svg id="sparkline" viewBox="0 0 1000 140" preserveAspectRatio="none" role="img" aria-label="Visitor activity timeline"></svg>
+      <div class="spark-tip" id="sparkTip"></div>
+    </div>
+    <div class="sparklegend">
+      <span><i class="sw" style="background:#6c5ce7;display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px"></i>entries</span>
+      <span><i class="sw zone" style="display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px"></i>zone visits</span>
+    </div>
+  </div>
+
+  <!-- ── Funnel + Heatmap ───────────────────────────────────── -->
+  <div class="grid2">
+    <div class="card">
+      <h2>Conversion Funnel</h2>
+      <div id="funnel" class="funnel"><div class="empty">No sessions yet.</div></div>
+    </div>
+    <div class="card">
+      <h2>Zone Heatmap <span id="heatConf" class="muted" style="text-transform:none;letter-spacing:0;font-weight:400"></span></h2>
+      <div id="heatmap" class="heatmap"><div class="empty">No zone visits yet.</div></div>
+      <div class="heatscale"><span>low</span><div class="scalebar"></div><span>high traffic</span></div>
+    </div>
+  </div>
+
+  <!-- ── Anomalies + Ticker ─────────────────────────────────── -->
+  <div class="grid2">
+    <div class="card">
+      <h2>Active Anomalies</h2>
+      <div id="anomalies" class="anomalies"><div class="empty">✓ No active anomalies.</div></div>
+    </div>
+    <div class="card">
+      <h2>Live Event Stream</h2>
+      <div id="ticker" class="ticker"><div class="empty">No events yet.</div></div>
+    </div>
+  </div>
+
+  <!-- ── Dwell ──────────────────────────────────────────────── -->
+  <div class="card">
+    <h2>Avg Dwell Time per Zone</h2>
+    <div id="dwell" class="dwell"><div class="empty">No dwell data yet.</div></div>
+  </div>
+
+</main>
+
+<footer class="muted">
+  Live · polling every 2s · events stream in from the detection pipeline ·
+  <span id="dateLabel"></span>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

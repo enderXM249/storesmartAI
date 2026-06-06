@@ -1,0 +1,75 @@
+{
+  "_comment": "Zone + tripwire geometry in NORMALISED frame coordinates (0..1), so they are resolution independent. Defaults are keyed by camera role and apply to every camera of that role. Override a specific camera with an entry under 'overrides' keyed by 'STORE/CAMERA'. Polygons use the actor's FEET point (bottom-centre of the bbox). Tune these against a real frame for production accuracy.",
+
+  "defaults": {
+    "entry": {
+      "tripwire": {
+        "line": [[0.05, 0.55], [0.95, 0.45]],
+        "inside_side": "above",
+        "_note": "Crossing toward the 'above' side (smaller y, deeper into the store) is an ENTRY; the reverse is an EXIT."
+      }
+    },
+
+    "zone": {
+      "zones": [
+        {"zone_id": "LEFT_SHELF",     "zone_name": "Left Shelf",      "zone_type": "SHELF",   "is_revenue_zone": true,  "polygon": [[0.00,0.18],[0.24,0.18],[0.24,0.85],[0.00,0.85]]},
+        {"zone_id": "BACK_SHELF",     "zone_name": "Back Wall Shelf", "zone_type": "SHELF",   "is_revenue_zone": true,  "polygon": [[0.24,0.00],[0.78,0.00],[0.78,0.33],[0.24,0.33]]},
+        {"zone_id": "CENTER_DISPLAY", "zone_name": "Center Display",  "zone_type": "DISPLAY", "is_revenue_zone": true,  "polygon": [[0.26,0.55],[0.62,0.55],[0.62,1.00],[0.26,1.00]]},
+        {"zone_id": "MAKEUP_TABLE",   "zone_name": "Makeup Table",    "zone_type": "DISPLAY", "is_revenue_zone": true,  "polygon": [[0.60,0.38],[0.86,0.38],[0.86,0.78],[0.60,0.78]]},
+        {"zone_id": "RIGHT_SHELF",    "zone_name": "Right Shelf",     "zone_type": "SHELF",   "is_revenue_zone": true,  "polygon": [[0.78,0.10],[1.00,0.10],[1.00,0.72],[0.78,0.72]]}
+      ]
+    },
+
+    "billing": {
+      "zones": [
+        {"zone_id": "BILLING_QUEUE", "zone_name": "Billing Counter Queue", "zone_type": "BILLING", "is_revenue_zone": true, "polygon": [[0.20,0.05],[0.72,0.05],[0.72,1.00],[0.20,1.00]]}
+      ]
+    }
+  },
+
+  "overrides": {
+    "STORE_BLR_002/CAM_ENTRY_01": {
+      "tripwire": {"line": [[0.02, 0.42], [0.70, 0.30]], "inside_side": "above"}
+    },
+    "STORE_BLR_002/CAM_FLOOR_01": {
+      "zones": [
+        {"zone_id": "LEFT_SHELF",     "zone_name": "Left Shelf",     "zone_type": "SHELF",   "is_revenue_zone": true, "polygon": [[0.00,0.18],[0.26,0.18],[0.26,1.00],[0.00,1.00]]},
+        {"zone_id": "MAKEUP_TABLE",   "zone_name": "Makeup Table",   "zone_type": "DISPLAY", "is_revenue_zone": true, "polygon": [[0.62,0.30],[0.92,0.30],[0.92,1.00],[0.62,1.00]]},
+        {"zone_id": "RIGHT_SHELF",    "zone_name": "Right Shelf",    "zone_type": "SHELF",   "is_revenue_zone": true, "polygon": [[0.92,0.08],[1.00,0.08],[1.00,1.00],[0.92,1.00]]},
+        {"zone_id": "BACK_SHELF",     "zone_name": "Back Wall",      "zone_type": "SHELF",   "is_revenue_zone": true, "polygon": [[0.26,0.00],[0.62,0.00],[0.62,0.40],[0.26,0.40]]},
+        {"zone_id": "CENTER_DISPLAY", "zone_name": "Center Display", "zone_type": "DISPLAY", "is_revenue_zone": true, "polygon": [[0.26,0.40],[0.62,0.40],[0.62,1.00],[0.26,1.00]]}
+      ]
+    },
+    "STORE_BLR_002/CAM_FLOOR_02": {
+      "zones": [
+        {"zone_id": "MAKEUP_STATION", "zone_name": "Makeup Station", "zone_type": "DISPLAY", "is_revenue_zone": true, "polygon": [[0.00,0.25],[0.27,0.25],[0.27,1.00],[0.00,1.00]]},
+        {"zone_id": "RIGHT_SHELF",    "zone_name": "Brand Wall",     "zone_type": "SHELF",   "is_revenue_zone": true, "polygon": [[0.62,0.12],[1.00,0.12],[1.00,1.00],[0.62,1.00]]},
+        {"zone_id": "BACK_SHELF",     "zone_name": "Back Wall",      "zone_type": "SHELF",   "is_revenue_zone": true, "polygon": [[0.27,0.05],[0.62,0.05],[0.62,0.42],[0.27,0.42]]},
+        {"zone_id": "CENTER_DISPLAY", "zone_name": "Center Display", "zone_type": "DISPLAY", "is_revenue_zone": true, "polygon": [[0.27,0.42],[0.62,0.42],[0.62,1.00],[0.27,1.00]]}
+      ]
+    },
+    "STORE_BLR_002/CAM_BILLING_01": {
+      "zones": [
+        {"zone_id": "BILLING_QUEUE", "zone_name": "Billing Counter Queue", "zone_type": "BILLING", "is_revenue_zone": true, "polygon": [[0.38,0.08],[0.80,0.08],[0.80,1.00],[0.38,1.00]]}
+      ]
+    },
+    "STORE_BLR_003/CAM_ENTRY_01": {
+      "tripwire": {"line": [[0.00, 0.40], [1.00, 0.45]], "inside_side": "below"}
+    },
+    "STORE_BLR_003/CAM_ENTRY_02": {
+      "tripwire": {"line": [[0.00, 0.62], [1.00, 0.50]], "inside_side": "below"}
+    },
+    "STORE_BLR_003/CAM_FLOOR_01": {
+      "zones": [
+        {"zone_id": "LEFT_SHELF",   "zone_name": "Left Shelf",   "zone_type": "SHELF", "is_revenue_zone": true, "polygon": [[0.00,0.10],[0.38,0.10],[0.38,1.00],[0.00,1.00]]},
+        {"zone_id": "RIGHT_SHELF",  "zone_name": "Right Shelf",  "zone_type": "SHELF", "is_revenue_zone": true, "polygon": [[0.62,0.05],[1.00,0.05],[1.00,1.00],[0.62,1.00]]},
+        {"zone_id": "CENTER_AISLE", "zone_name": "Center Aisle", "zone_type": "DISPLAY", "is_revenue_zone": true, "polygon": [[0.38,0.40],[0.62,0.40],[0.62,1.00],[0.38,1.00]]}
+      ]
+    },
+    "STORE_BLR_003/CAM_BILLING_01": {
+      "zones": [
+        {"zone_id": "BILLING_QUEUE", "zone_name": "Billing Counter Queue", "zone_type": "BILLING", "is_revenue_zone": true, "polygon": [[0.28,0.30],[0.80,0.30],[0.80,1.00],[0.28,1.00]]}
+      ]
+    }
+  }
+}

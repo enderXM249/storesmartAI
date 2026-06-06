@@ -1,0 +1,65 @@
+{
+  "_comment": "Store + camera topology. clip_start is the wall-clock time the clip begins; event timestamps = clip_start + frame_offset. The store2 clips are deliberately anchored near the POS sample times (12:15 on 2026-04-10) so conversion correlation produces real matches in the demo. pos_store_id links a processed store to rows in the POS CSV.",
+  "stores": {
+    "STORE_BLR_002": {
+      "city": "Bangalore",
+      "pos_store_id": "ST1008",
+      "cameras": {
+        "CAM_ENTRY_01": {
+          "role": "entry",
+          "file": "data/clips/store2/CAM 3 - entry.mp4",
+          "clip_start": "2026-04-10T12:10:00",
+          "seek": 8
+        },
+        "CAM_FLOOR_01": {
+          "role": "zone",
+          "file": "data/clips/store2/CAM 1 - zone.mp4",
+          "clip_start": "2026-04-10T12:10:00",
+          "seek": 0
+        },
+        "CAM_FLOOR_02": {
+          "role": "zone",
+          "file": "data/clips/store2/CAM 2 - zone.mp4",
+          "clip_start": "2026-04-10T12:10:00",
+          "seek": 0
+        },
+        "CAM_BILLING_01": {
+          "role": "billing",
+          "file": "data/clips/store2/CAM 5 - billing.mp4",
+          "clip_start": "2026-04-10T12:10:00",
+          "seek": 0
+        }
+      }
+    },
+    "STORE_BLR_003": {
+      "city": "Bangalore",
+      "pos_store_id": null,
+      "cameras": {
+        "CAM_ENTRY_01": {
+          "role": "entry",
+          "file": "data/clips/store3/entry 1.mp4",
+          "clip_start": "2026-04-10T12:10:00",
+          "seek": 12
+        },
+        "CAM_ENTRY_02": {
+          "role": "entry",
+          "file": "data/clips/store3/entry 2.mp4",
+          "clip_start": "2026-04-10T12:10:00",
+          "seek": 0
+        },
+        "CAM_FLOOR_01": {
+          "role": "zone",
+          "file": "data/clips/store3/zone.mp4",
+          "clip_start": "2026-04-10T12:10:00",
+          "seek": 20
+        },
+        "CAM_BILLING_01": {
+          "role": "billing",
+          "file": "data/clips/store3/billing_area.mp4",
+          "clip_start": "2026-04-10T12:10:00",
+          "seek": 0
+        }
+      }
+    }
+  }
+}
